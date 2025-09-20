@@ -1,0 +1,28 @@
+AWSTemplateFormatVersion: '2010-09-09'
+Description: DynamoDB Stack - Partition Key (id), Sort Key (timestamp)
+
+Resources:
+  MyDynamoDBTable:
+    Type: AWS::DynamoDB::Table
+    Properties:
+      TableName: lks-DynamoDB
+      AttributeDefinitions:
+        - AttributeName: id
+          AttributeType: S
+        - AttributeName: timestamp
+          AttributeType: N
+      KeySchema:
+        - AttributeName: id
+          KeyType: HASH
+        - AttributeName: timestamp
+          KeyType: RANGE
+      BillingMode: PAY_PER_REQUEST
+      SSESpecification:
+        SSEEnabled: true  
+
+Outputs:
+  TableName:
+    Description: Name of DynamoDB Table
+    Value: !Ref MyDynamoDBTable
+    Export:
+      Name: MyDDBTableName
